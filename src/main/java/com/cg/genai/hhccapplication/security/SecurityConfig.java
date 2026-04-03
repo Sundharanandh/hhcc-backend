@@ -29,7 +29,17 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**","/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
+                // Updated - all swagger paths included
+                   .requestMatchers(
+                  "/api/auth/**",
+                    "/v3/api-docs",
+                   "/v3/api-docs/**",
+                   "/swagger-ui.html",
+                   "/swagger-ui/**",
+                   "/swagger-resources/**",
+                   "/webjars/**",
+                   "/actuator/**"
+                  ).permitAll()
                 .anyRequest().authenticated()
             )
             .userDetailsService(userDetailsService)
