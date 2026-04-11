@@ -54,7 +54,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    private CorsConfigurationSource corsConfigurationSource() {
+    public CorsConfigurationSource corsConfigurationSource() {
     	CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(List.of(
             "https://hhcc-frontend-rsb6.vercel.app",  // your Vercel URL
